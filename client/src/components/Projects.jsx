@@ -1,6 +1,6 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Github, ExternalLink, Sparkles, Layers, ArrowUpRight } from 'lucide-react';
+import { Github, ExternalLink, Layers, ArrowUpRight } from 'lucide-react';
 import { personalData } from '../data/portfolioData';
 
 // 3D Tilt Card Component
@@ -233,32 +233,7 @@ const ProjectCard = ({ project, index }) => {
 };
 
 const Projects = () => {
-  const [projectsList, setProjectsList] = useState(personalData.projects);
-  const [loading, setLoading] = useState(false);
-  const [sourceNote, setSourceNote] = useState('');
-
-  useEffect(() => {
-    // Attempt to fetch fresh project records from Backend REST API
-    const fetchProjects = async () => {
-      try {
-        setLoading(true);
-        const res = await fetch('/api/projects');
-        if (res.ok) {
-          const json = await res.json();
-          if (json.data && json.data.length > 0) {
-            setProjectsList(json.data);
-            setSourceNote(json.source === 'database' ? 'Synchronized with MongoDB' : 'Loaded via API');
-          }
-        }
-      } catch (err) {
-        console.log('Using pre-populated portfolio project records');
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    fetchProjects();
-  }, []);
+  const projectsList = personalData.projects;
 
   return (
     <section id="projects" className="section">
@@ -273,26 +248,6 @@ const Projects = () => {
             Explore scalable full-stack web applications, healthcare management suites, and civic empowerment platforms engineered with the MERN stack.
           </p>
 
-          {sourceNote && (
-            <div
-              style={{
-                marginTop: '1rem',
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '0.4rem',
-                padding: '0.25rem 0.75rem',
-                borderRadius: '999px',
-                background: 'rgba(0, 229, 255, 0.08)',
-                border: '1px solid rgba(0, 229, 255, 0.2)',
-                fontSize: '0.78rem',
-                fontFamily: 'JetBrains Mono, monospace',
-                color: '#00E5FF',
-              }}
-            >
-              <Sparkles size={12} />
-              <span>{sourceNote}</span>
-            </div>
-          )}
         </div>
 
         {/* 2x2 Responsive Grid with 3D Tilt Cards */}

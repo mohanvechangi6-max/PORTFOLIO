@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import {
   Send,
-  CheckCircle2,
   AlertCircle,
   Mail,
   MapPin,
@@ -22,7 +21,6 @@ const Contact = () => {
     message: '',
   });
 
-  const [loading, setLoading] = useState(false);
   const [statusMessage, setStatusMessage] = useState({ type: '', text: '' });
 
   const handleChange = (e) => {
@@ -32,43 +30,17 @@ const Contact = () => {
     });
   };
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = (e) => {
     e.preventDefault();
-    setLoading(true);
-    setStatusMessage({ type: '', text: '' });
-
-    try {
-      const response = await fetch('/api/contact', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(formData),
-      });
-
-      const data = await response.json();
-
-      if (response.ok && data.success) {
-        setStatusMessage({
-          type: 'success',
-          text: data.message || 'Your message has been sent successfully! Mohan will reply soon.',
-        });
-        setFormData({ name: '', email: '', subject: '', message: '' });
-      } else {
-        setStatusMessage({
-          type: 'error',
-          text: data.message || 'Something went wrong. Please check your inputs and try again.',
-        });
-      }
-    } catch (error) {
-      console.error('Contact submission error:', error);
-      setStatusMessage({
-        type: 'error',
-        text: 'Unable to connect to the backend server. You can also contact Mohan directly via LinkedIn or GitHub.',
-      });
-    } finally {
-      setLoading(false);
-    }
+    const subject = encodeURIComponent(formData.subject);
+    const body = encodeURIComponent(
+      `Name: ${formData.name}\nEmail: ${formData.email}\n\n${formData.message}`,
+    );
+    setStatusMessage({
+      type: 'info',
+      text: 'Your email app should open with your message. Send it there to complete delivery.',
+    });
+    window.location.href = `mailto:${personalData.email}?subject=${subject}&body=${body}`;
   };
 
   return (
@@ -227,7 +199,7 @@ const Contact = () => {
             </div>
           </motion.div>
 
-          {/* Right Column: Contact Form with MongoDB integration */}
+          {/* Right Column: Contact Form */}
           <motion.div
             initial={{ opacity: 0, x: 30 }}
             whileInView={{ opacity: 1, x: 0 }}
@@ -241,7 +213,7 @@ const Contact = () => {
                 Send a Direct Message
               </h3>
               <p style={{ color: '#94A3B8', fontSize: '0.9rem' }}>
-                Your message is stored securely via MongoDB & Express REST backend.
+                Your default email app will open with your message ready to send.
               </p>
             </div>
 
@@ -257,21 +229,13 @@ const Contact = () => {
                   display: 'flex',
                   alignItems: 'flex-start',
                   gap: '0.75rem',
-                  backgroundColor:
-                    statusMessage.type === 'success' ? 'rgba(16, 185, 129, 0.15)' : 'rgba(239, 68, 68, 0.15)',
-                  border:
-                    statusMessage.type === 'success'
-                      ? '1px solid rgba(16, 185, 129, 0.4)'
-                      : '1px solid rgba(239, 68, 68, 0.4)',
-                  color: statusMessage.type === 'success' ? '#6EE7B7' : '#FCA5A5',
+                  backgroundColor: 'rgba(0, 229, 255, 0.1)',
+                  border: '1px solid rgba(0, 229, 255, 0.35)',
+                  color: '#A5F3FC',
                   fontSize: '0.9rem',
                 }}
               >
-                {statusMessage.type === 'success' ? (
-                  <CheckCircle2 size={20} style={{ flexShrink: 0, marginTop: '2px' }} />
-                ) : (
-                  <AlertCircle size={20} style={{ flexShrink: 0, marginTop: '2px' }} />
-                )}
+                <AlertCircle size={20} style={{ flexShrink: 0, marginTop: '2px' }} />
                 <span>{statusMessage.text}</span>
               </motion.div>
             )}
@@ -458,19 +422,16 @@ const Contact = () => {
               {/* Submit Button */}
               <button
                 type="submit"
-                disabled={loading}
                 className="btn btn-primary"
                 style={{
                   width: '100%',
                   padding: '0.95rem',
                   fontSize: '1rem',
                   marginTop: '0.5rem',
-                  cursor: loading ? 'not-allowed' : 'pointer',
-                  opacity: loading ? 0.75 : 1,
                 }}
               >
                 <Send size={18} />
-                <span>{loading ? 'Submitting to MongoDB...' : 'Transmit Message'}</span>
+                <span>Open Email App</span>
               </button>
             </form>
           </motion.div>

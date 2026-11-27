@@ -1,16 +1,13 @@
 {
   "name": "mohan-vechangi-portfolio",
   "version": "1.0.0",
-  "description": "Premium Full-Stack Developer Portfolio for Mohan Vechangi (MERN Stack)",
+  "description": "Frontend portfolio for Mohan Vechangi",
   "private": true,
   "scripts": {
-    "server": "npm --prefix server run dev",
-    "client": "npm --prefix client run dev",
-    "dev": "concurrently \"npm --prefix server run dev\" \"npm --prefix client run dev\"",
-    "build": "npm --prefix client run build",
-    "seed": "npm --prefix server run seed"
+    "dev": "npm --prefix client run dev",
+    "build": "npm --prefix client run build"
   },
-  "keywords": ["mern", "portfolio", "react", "express", "mongodb", "nodejs"],
+  "keywords": ["portfolio", "react", "vite", "frontend"],
   "author": "Mohan Vechangi",
   "license": "MIT"
 }

@@ -168,10 +168,7 @@ const Footer = () => {
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
               <span>Architected with</span>
               <span style={{ color: '#00E5FF', fontWeight: '600' }}>React (Vite)</span>
-              <span>+</span>
-              <span style={{ color: '#38BDF8', fontWeight: '600' }}>Node & Express</span>
-              <span>+</span>
-              <span style={{ color: '#10B981', fontWeight: '600' }}>MongoDB</span>
+              <span>as a standalone frontend</span>
             </div>
           </div>
         </div>
