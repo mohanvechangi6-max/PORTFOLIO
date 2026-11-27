@@ -1,0 +1,483 @@
+import React, { useState } from 'react';
+import { motion } from 'framer-motion';
+import {
+  Send,
+  CheckCircle2,
+  AlertCircle,
+  Mail,
+  MapPin,
+  Clock,
+  Github,
+  Linkedin,
+  MessageSquare,
+  Sparkles,
+} from 'lucide-react';
+import { personalData } from '../data/portfolioData';
+
+const Contact = () => {
+  const [formData, setFormData] = useState({
+    name: '',
+    email: '',
+    subject: '',
+    message: '',
+  });
+
+  const [loading, setLoading] = useState(false);
+  const [statusMessage, setStatusMessage] = useState({ type: '', text: '' });
+
+  const handleChange = (e) => {
+    setFormData({
+      ...formData,
+      [e.target.name]: e.target.value,
+    });
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setLoading(true);
+    setStatusMessage({ type: '', text: '' });
+
+    try {
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(formData),
+      });
+
+      const data = await response.json();
+
+      if (response.ok && data.success) {
+        setStatusMessage({
+          type: 'success',
+          text: data.message || 'Your message has been sent successfully! Mohan will reply soon.',
+        });
+        setFormData({ name: '', email: '', subject: '', message: '' });
+      } else {
+        setStatusMessage({
+          type: 'error',
+          text: data.message || 'Something went wrong. Please check your inputs and try again.',
+        });
+      }
+    } catch (error) {
+      console.error('Contact submission error:', error);
+      setStatusMessage({
+        type: 'error',
+        text: 'Unable to connect to the backend server. You can also contact Mohan directly via LinkedIn or GitHub.',
+      });
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+    <section id="contact" className="section">
+      <div className="container">
+        {/* Header */}
+        <div className="section-header">
+          <span className="section-subtitle">Get In Touch</span>
+          <h2 className="section-title">
+            Let's Build Something <span className="gradient-text">Exceptional</span>
+          </h2>
+          <p className="section-desc">
+            Have an open role, an engineering project, or want to discuss full-stack software development? Reach out via the form below or connect through social channels.
+          </p>
+        </div>
+
+        {/* Contact Layout */}
+        <div
+          style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
+            gap: '2.5rem',
+            alignItems: 'start',
+          }}
+          className="contact-layout"
+        >
+          {/* Left Column: Direct Info & Social Cards */}
+          <motion.div
+            initial={{ opacity: 0, x: -30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}
+          >
+            <div className="glass-card" style={{ padding: '2rem' }}>
+              <h3 style={{ fontSize: '1.35rem', fontWeight: '700', color: '#F8FAFC', marginBottom: '1.25rem' }}>
+                Contact Information
+              </h3>
+
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
+                {/* Location */}
+                <div style={{ display: 'flex', alignItems: 'flex-start', gap: '1rem' }}>
+                  <div
+                    style={{
+                      width: '42px',
+                      height: '42px',
+                      borderRadius: '12px',
+                      background: 'rgba(0, 229, 255, 0.1)',
+                      border: '1px solid rgba(0, 229, 255, 0.3)',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      flexShrink: 0,
+                    }}
+                  >
+                    <MapPin size={20} color="#00E5FF" />
+                  </div>
+                  <div>
+                    <span style={{ fontSize: '0.8rem', color: '#64748B', fontFamily: 'JetBrains Mono, monospace' }}>
+                      LOCATION
+                    </span>
+                    <p style={{ color: '#E2E8F0', fontWeight: '600', fontSize: '0.95rem' }}>
+                      Visakhapatnam, Andhra Pradesh, India
+                    </p>
+                  </div>
+                </div>
+
+                {/* Status */}
+                <div style={{ display: 'flex', alignItems: 'flex-start', gap: '1rem' }}>
+                  <div
+                    style={{
+                      width: '42px',
+                      height: '42px',
+                      borderRadius: '12px',
+                      background: 'rgba(37, 99, 235, 0.1)',
+                      border: '1px solid rgba(37, 99, 235, 0.3)',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      flexShrink: 0,
+                    }}
+                  >
+                    <Clock size={20} color="#38BDF8" />
+                  </div>
+                  <div>
+                    <span style={{ fontSize: '0.8rem', color: '#64748B', fontFamily: 'JetBrains Mono, monospace' }}>
+                      AVAILABILITY
+                    </span>
+                    <p style={{ color: '#E2E8F0', fontWeight: '600', fontSize: '0.95rem' }}>
+                      Open to Full-Time Developer Roles (Immediate)
+                    </p>
+                  </div>
+                </div>
+
+                {/* Fellowship */}
+                <div style={{ display: 'flex', alignItems: 'flex-start', gap: '1rem' }}>
+                  <div
+                    style={{
+                      width: '42px',
+                      height: '42px',
+                      borderRadius: '12px',
+                      background: 'rgba(139, 92, 246, 0.1)',
+                      border: '1px solid rgba(139, 92, 246, 0.3)',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      flexShrink: 0,
+                    }}
+                  >
+                    <Sparkles size={20} color="#A78BFA" />
+                  </div>
+                  <div>
+                    <span style={{ fontSize: '0.8rem', color: '#64748B', fontFamily: 'JetBrains Mono, monospace' }}>
+                      PROGRAM
+                    </span>
+                    <p style={{ color: '#E2E8F0', fontWeight: '600', fontSize: '0.95rem' }}>
+                      AAROHAN AI Fellowship 2026
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Social Network Glass Card */}
+            <div className="glass-card" style={{ padding: '1.75rem 2rem' }}>
+              <h4 style={{ fontSize: '1.1rem', fontWeight: '700', color: '#F8FAFC', marginBottom: '0.75rem' }}>
+                Connect on Professional Channels
+              </h4>
+              <p style={{ color: '#94A3B8', fontSize: '0.88rem', marginBottom: '1.25rem' }}>
+                Direct links to explore code repositories, commits, or connect professionally on LinkedIn.
+              </p>
+
+              <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
+                <a
+                  href={personalData.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-outline"
+                  style={{ flex: 1, minWidth: '140px' }}
+                >
+                  <Github size={18} color="#00E5FF" />
+                  <span>GitHub</span>
+                </a>
+
+                <a
+                  href={personalData.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-outline"
+                  style={{ flex: 1, minWidth: '140px', borderColor: 'rgba(37, 99, 235, 0.4)' }}
+                >
+                  <Linkedin size={18} color="#38BDF8" />
+                  <span>LinkedIn</span>
+                </a>
+              </div>
+            </div>
+          </motion.div>
+
+          {/* Right Column: Contact Form with MongoDB integration */}
+          <motion.div
+            initial={{ opacity: 0, x: 30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="glass-card"
+            style={{ padding: '2.5rem' }}
+          >
+            <div style={{ marginBottom: '1.75rem' }}>
+              <h3 style={{ fontSize: '1.45rem', fontWeight: '700', color: '#F8FAFC', marginBottom: '0.4rem' }}>
+                Send a Direct Message
+              </h3>
+              <p style={{ color: '#94A3B8', fontSize: '0.9rem' }}>
+                Your message is stored securely via MongoDB & Express REST backend.
+              </p>
+            </div>
+
+            {/* Notification alert */}
+            {statusMessage.text && (
+              <motion.div
+                initial={{ opacity: 0, y: -10 }}
+                animate={{ opacity: 1, y: 0 }}
+                style={{
+                  padding: '1rem 1.25rem',
+                  borderRadius: '12px',
+                  marginBottom: '1.5rem',
+                  display: 'flex',
+                  alignItems: 'flex-start',
+                  gap: '0.75rem',
+                  backgroundColor:
+                    statusMessage.type === 'success' ? 'rgba(16, 185, 129, 0.15)' : 'rgba(239, 68, 68, 0.15)',
+                  border:
+                    statusMessage.type === 'success'
+                      ? '1px solid rgba(16, 185, 129, 0.4)'
+                      : '1px solid rgba(239, 68, 68, 0.4)',
+                  color: statusMessage.type === 'success' ? '#6EE7B7' : '#FCA5A5',
+                  fontSize: '0.9rem',
+                }}
+              >
+                {statusMessage.type === 'success' ? (
+                  <CheckCircle2 size={20} style={{ flexShrink: 0, marginTop: '2px' }} />
+                ) : (
+                  <AlertCircle size={20} style={{ flexShrink: 0, marginTop: '2px' }} />
+                )}
+                <span>{statusMessage.text}</span>
+              </motion.div>
+            )}
+
+            <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
+              {/* Full Name */}
+              <div>
+                <label
+                  htmlFor="name"
+                  style={{
+                    display: 'block',
+                    fontSize: '0.85rem',
+                    fontWeight: '600',
+                    color: '#E2E8F0',
+                    marginBottom: '0.5rem',
+                  }}
+                >
+                  Your Name *
+                </label>
+                <input
+                  type="text"
+                  id="name"
+                  name="name"
+                  required
+                  placeholder="e.g. Priya Sharma"
+                  value={formData.name}
+                  onChange={handleChange}
+                  style={{
+                    width: '100%',
+                    padding: '0.85rem 1.1rem',
+                    borderRadius: '10px',
+                    background: 'rgba(8, 11, 26, 0.7)',
+                    border: '1px solid rgba(37, 99, 235, 0.3)',
+                    color: '#F8FAFC',
+                    fontSize: '0.95rem',
+                    outline: 'none',
+                    transition: 'border-color 0.2s ease, box-shadow 0.2s ease',
+                  }}
+                  onFocus={(e) => {
+                    e.target.style.borderColor = '#00E5FF';
+                    e.target.style.boxShadow = '0 0 12px rgba(0, 229, 255, 0.25)';
+                  }}
+                  onBlur={(e) => {
+                    e.target.style.borderColor = 'rgba(37, 99, 235, 0.3)';
+                    e.target.style.boxShadow = 'none';
+                  }}
+                />
+              </div>
+
+              {/* Email Address */}
+              <div>
+                <label
+                  htmlFor="email"
+                  style={{
+                    display: 'block',
+                    fontSize: '0.85rem',
+                    fontWeight: '600',
+                    color: '#E2E8F0',
+                    marginBottom: '0.5rem',
+                  }}
+                >
+                  Your Email Address *
+                </label>
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  required
+                  placeholder="e.g. priya@company.com"
+                  value={formData.email}
+                  onChange={handleChange}
+                  style={{
+                    width: '100%',
+                    padding: '0.85rem 1.1rem',
+                    borderRadius: '10px',
+                    background: 'rgba(8, 11, 26, 0.7)',
+                    border: '1px solid rgba(37, 99, 235, 0.3)',
+                    color: '#F8FAFC',
+                    fontSize: '0.95rem',
+                    outline: 'none',
+                    transition: 'border-color 0.2s ease, box-shadow 0.2s ease',
+                  }}
+                  onFocus={(e) => {
+                    e.target.style.borderColor = '#00E5FF';
+                    e.target.style.boxShadow = '0 0 12px rgba(0, 229, 255, 0.25)';
+                  }}
+                  onBlur={(e) => {
+                    e.target.style.borderColor = 'rgba(37, 99, 235, 0.3)';
+                    e.target.style.boxShadow = 'none';
+                  }}
+                />
+              </div>
+
+              {/* Subject */}
+              <div>
+                <label
+                  htmlFor="subject"
+                  style={{
+                    display: 'block',
+                    fontSize: '0.85rem',
+                    fontWeight: '600',
+                    color: '#E2E8F0',
+                    marginBottom: '0.5rem',
+                  }}
+                >
+                  Subject *
+                </label>
+                <input
+                  type="text"
+                  id="subject"
+                  name="subject"
+                  required
+                  placeholder="e.g. Full-Stack Developer Opportunity / Collaboration"
+                  value={formData.subject}
+                  onChange={handleChange}
+                  style={{
+                    width: '100%',
+                    padding: '0.85rem 1.1rem',
+                    borderRadius: '10px',
+                    background: 'rgba(8, 11, 26, 0.7)',
+                    border: '1px solid rgba(37, 99, 235, 0.3)',
+                    color: '#F8FAFC',
+                    fontSize: '0.95rem',
+                    outline: 'none',
+                    transition: 'border-color 0.2s ease, box-shadow 0.2s ease',
+                  }}
+                  onFocus={(e) => {
+                    e.target.style.borderColor = '#00E5FF';
+                    e.target.style.boxShadow = '0 0 12px rgba(0, 229, 255, 0.25)';
+                  }}
+                  onBlur={(e) => {
+                    e.target.style.borderColor = 'rgba(37, 99, 235, 0.3)';
+                    e.target.style.boxShadow = 'none';
+                  }}
+                />
+              </div>
+
+              {/* Message */}
+              <div>
+                <label
+                  htmlFor="message"
+                  style={{
+                    display: 'block',
+                    fontSize: '0.85rem',
+                    fontWeight: '600',
+                    color: '#E2E8F0',
+                    marginBottom: '0.5rem',
+                  }}
+                >
+                  Message Content *
+                </label>
+                <textarea
+                  id="message"
+                  name="message"
+                  required
+                  rows="5"
+                  placeholder="Hello Mohan, I came across your portfolio and wanted to discuss..."
+                  value={formData.message}
+                  onChange={handleChange}
+                  style={{
+                    width: '100%',
+                    padding: '0.85rem 1.1rem',
+                    borderRadius: '10px',
+                    background: 'rgba(8, 11, 26, 0.7)',
+                    border: '1px solid rgba(37, 99, 235, 0.3)',
+                    color: '#F8FAFC',
+                    fontSize: '0.95rem',
+                    outline: 'none',
+                    resize: 'vertical',
+                    fontFamily: 'inherit',
+                    transition: 'border-color 0.2s ease, box-shadow 0.2s ease',
+                  }}
+                  onFocus={(e) => {
+                    e.target.style.borderColor = '#00E5FF';
+                    e.target.style.boxShadow = '0 0 12px rgba(0, 229, 255, 0.25)';
+                  }}
+                  onBlur={(e) => {
+                    e.target.style.borderColor = 'rgba(37, 99, 235, 0.3)';
+                    e.target.style.boxShadow = 'none';
+                  }}
+                />
+              </div>
+
+              {/* Submit Button */}
+              <button
+                type="submit"
+                disabled={loading}
+                className="btn btn-primary"
+                style={{
+                  width: '100%',
+                  padding: '0.95rem',
+                  fontSize: '1rem',
+                  marginTop: '0.5rem',
+                  cursor: loading ? 'not-allowed' : 'pointer',
+                  opacity: loading ? 0.75 : 1,
+                }}
+              >
+                <Send size={18} />
+                <span>{loading ? 'Submitting to MongoDB...' : 'Transmit Message'}</span>
+              </button>
+            </form>
+          </motion.div>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default Contact;
