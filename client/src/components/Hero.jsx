@@ -1,9 +1,31 @@
 import React, { useState, useEffect } from 'react';
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowRight, Mail, Sparkles, MapPin, Award, CheckCircle2 } from 'lucide-react';
 import { personalData } from '../data/portfolioData';
 
+const roleColors = ['#4ADE80', '#F87171', '#FACC15', '#60A5FA', '#C084FC'];
+const nameGradientColors = ['#00E5FF', '#22D3EE', '#38BDF8', '#3B82F6', '#6366F1', '#8B5CF6', '#A78BFA', '#C084FC'];
+
+const renderAnimatedNameWord = (word, startIndex, gradient = false) => (
+  <span className="hero-name-word">
+    {Array.from(word).map((letter, index) => (
+      <span
+        key={`${word}-${index}`}
+        className="hero-name-letter"
+        style={{
+          animationDelay: `${(startIndex + index) * 0.11}s`,
+          ...(gradient ? { color: nameGradientColors[index % nameGradientColors.length] } : {}),
+        }}
+        aria-hidden="true"
+      >
+        {letter}
+      </span>
+    ))}
+  </span>
+);
+
 const Hero = () => {
+  const shouldReduceMotion = useReducedMotion();
   const [currentRoleIndex, setCurrentRoleIndex] = useState(0);
   const [displayedText, setDisplayedText] = useState('');
   const [isDeleting, setIsDeleting] = useState(false);
@@ -102,15 +124,19 @@ const Hero = () => {
               </p>
               <h1
                 style={{
-                  fontSize: '3.1rem',
+                  fontSize: '3.5rem',
                   fontWeight: '800',
                   lineHeight: '1.1',
                   letterSpacing: '-0.03em',
                   color: '#F8FAFC',
+                  textTransform: 'uppercase',
+                  whiteSpace: 'nowrap',
                 }}
                 className="hero-name"
+                aria-label="Mohan Vechangi"
               >
-                Mohan <span className="gradient-text">Vechangi</span>
+                {renderAnimatedNameWord('Mohan', 0)}{' '}
+                {renderAnimatedNameWord('Vechangi', 6, true)}
               </h1>
             </div>
 
@@ -137,7 +163,7 @@ const Hero = () => {
                   margin: 0,
                 }}
               >
-                {displayedText}
+                <span style={{ color: roleColors[currentRoleIndex] }}>{displayedText}</span>
                 <span
                   style={{
                     display: 'inline-block',
@@ -154,12 +180,12 @@ const Hero = () => {
 
             {/* Short Bio */}
             <p style={{ color: '#94A3B8', fontSize: '1.08rem', lineHeight: '1.7', maxWidth: '580px' }}>
-              Specialized in building end-to-end full-stack web applications with <strong style={{ color: '#F8FAFC' }}>React.js</strong>, <strong style={{ color: '#F8FAFC' }}>Node.js</strong>, <strong style={{ color: '#F8FAFC' }}>Express</strong>, and <strong style={{ color: '#F8FAFC' }}>MongoDB</strong>. Based in Visakhapatnam, crafting scalable architectures with seamless user experiences.
+              Specialized in building end-to-end full-stack web applications with <strong style={{ color: '#61DAFB' }}>React.js</strong>, <strong style={{ color: '#F7DF1E' }}>JavaScript</strong>, <strong style={{ color: '#68D391' }}>Node.js</strong>, <strong style={{ color: '#FB923C' }}>Express</strong>, <strong style={{ color: '#4ADE80' }}>MongoDB</strong>, <strong style={{ color: '#60A5FA' }}>Python</strong>, <strong style={{ color: '#C084FC' }}>RESTful APIs</strong>, and <strong style={{ color: '#F472B6' }}>ML</strong>. Based in Visakhapatnam, crafting scalable architectures with seamless user experiences.
             </p>
 
             {/* Location */}
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: '#64748B', fontSize: '0.9rem' }}>
-              <MapPin size={16} color="#00E5FF" />
+              <MapPin size={16} color="#F87171" className="hero-location-icon" />
               <span>{personalData.location}</span>
             </div>
 
@@ -179,9 +205,9 @@ const Hero = () => {
 
           {/* Right Column: Profile Photo with animated gradient border */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
+            initial={shouldReduceMotion ? false : { opacity: 0, x: 28, scale: 0.96 }}
+            animate={{ opacity: 1, x: 0, scale: 1 }}
+            transition={shouldReduceMotion ? { duration: 0 } : { duration: 0.95, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
             style={{ display: 'flex', justifyContent: 'center', position: 'relative' }}
           >
             {/* Outer Glow Halo */}
@@ -201,30 +227,28 @@ const Hero = () => {
             <div
               style={{
                 position: 'relative',
+                left: '12px',
                 zIndex: 2,
                 padding: '3px',
                 borderRadius: '32px',
                 background: 'linear-gradient(135deg, #00E5FF, #2563EB, #8B5CF6, #00E5FF)',
                 backgroundSize: '300% 300%',
-                animation: 'gradientShift 8s ease infinite',
                 boxShadow: '0 20px 70px rgba(0, 0, 0, 0.4), 0 0 32px rgba(0, 229, 255, 0.25)',
               }}
+              className="hero-photo-frame"
             >
               <div
                 style={{
                   background: 'linear-gradient(160deg, rgba(14, 20, 44, 0.98), #080B1A 72%)',
                   borderRadius: '28px',
-                  padding: '10px',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  alignItems: 'center',
+                  position: 'relative',
                 }}
               >
                 <div
                   style={{
-                    width: '340px',
-                    height: '450px',
-                    borderRadius: '20px',
+                    width: '460px',
+                    height: '568px',
+                    borderRadius: '26px',
                     overflow: 'hidden',
                     position: 'relative',
                     background: 'linear-gradient(145deg, #12304b 0%, #0b1428 55%, #160e2c 100%)',
@@ -232,14 +256,13 @@ const Hero = () => {
                   className="hero-avatar-box"
                 >
                   <img
-                    src="/mohan.jpeg"
+                    src="/mohan.jpeg?v=2"
                     alt="Mohan Vechangi"
                     style={{
                       width: '100%',
                       height: '100%',
                       display: 'block',
                       objectFit: 'cover',
-                      objectPosition: 'center 24%',
                     }}
                   />
                   <div
@@ -250,18 +273,24 @@ const Hero = () => {
                       pointerEvents: 'none',
                     }}
                   />
-                  <div style={{ position: 'absolute', left: 18, bottom: 18, color: '#F8FAFC', fontFamily: 'JetBrains Mono, monospace', fontSize: '0.78rem', letterSpacing: '0.04em' }}>
-                    MOHAN VECHANGI
+                  <div className="hero-name-typing" style={{ position: 'absolute', left: '50%', bottom: '3.5rem', transform: 'translateX(-50%)', zIndex: 2, color: '#F8FAFC', fontFamily: 'JetBrains Mono, monospace', fontSize: '0.84rem', letterSpacing: '0.04em', textShadow: '0 2px 8px rgba(0, 0, 0, 0.9)' }}>
+                    <span className="hero-name-typing-text">MOHAN VECHANGI</span>
                   </div>
                 </div>
 
                 {/* Floating pill badge */}
                 <div
+                  className="hero-specialist-badge"
                   style={{
-                    marginTop: '0.85rem',
+                    position: 'absolute',
+                    left: '50%',
+                    bottom: '1rem',
+                    transform: 'translateX(-50%)',
+                    zIndex: 3,
                     display: 'flex',
                     alignItems: 'center',
                     gap: '0.5rem',
+                    whiteSpace: 'nowrap',
                     background: 'rgba(37, 99, 235, 0.15)',
                     padding: '0.4rem 1rem',
                     borderRadius: '999px',
@@ -285,23 +314,111 @@ const Hero = () => {
           0%, 100% { opacity: 1; }
           50% { opacity: 0; }
         }
+        @keyframes specialistBadgeBlink {
+          0%, 100% { opacity: 1; }
+          50% { opacity: 0.55; }
+        }
+        @keyframes locationPulse {
+          0%, 100% { opacity: 1; transform: scale(1); }
+          50% { opacity: 0.4; transform: scale(1.16); }
+        }
+        @keyframes nameTyping {
+          0%, 6% { width: 0; }
+          42%, 70% { width: 15ch; }
+          100% { width: 0; }
+        }
+        @keyframes nameCursorBlink {
+          0%, 49% { border-color: #F8FAFC; }
+          50%, 100% { border-color: transparent; }
+        }
         @keyframes gradientShift {
           0% { background-position: 0% 50%; }
           50% { background-position: 100% 50%; }
           100% { background-position: 0% 50%; }
+        }
+        @keyframes heroPhotoFloat {
+          0%, 100% { transform: translateY(0); }
+          50% { transform: translateY(-7px); }
+        }
+        @keyframes odeToJoyLetter {
+          0%, 100% { transform: translateY(0); filter: brightness(1); }
+          22% { transform: translateY(-7px); filter: brightness(1.2); }
+          44% { transform: translateY(0); filter: brightness(1); }
+        }
+        .hero-specialist-badge {
+          animation: specialistBadgeBlink 2s ease-in-out infinite;
+        }
+        .hero-photo-frame {
+          animation: gradientShift 8s ease infinite, heroPhotoFloat 6s ease-in-out infinite;
+        }
+        .hero-location-icon {
+          transform-origin: center;
+          animation: locationPulse 1.8s ease-in-out infinite;
+        }
+        .hero-name-word {
+          display: inline-block;
+          white-space: nowrap;
+        }
+        .hero-name-letter {
+          display: inline-block;
+          animation: odeToJoyLetter 2.4s ease-in-out infinite;
+        }
+        .hero-name-typing {
+          width: 15ch;
+          overflow: hidden;
+          text-align: left;
+          white-space: nowrap;
+        }
+        .hero-name-typing-text {
+          display: inline-block;
+          width: 0;
+          overflow: hidden;
+          white-space: nowrap;
+          color: #F87171;
+          border-right: 2px solid #F8FAFC;
+          animation: nameTyping 8s steps(14, end) infinite, nameColorCycle 48s steps(1, end) infinite, nameCursorBlink 0.75s step-end infinite;
+        }
+        @keyframes nameColorCycle {
+          0%, 16.66% { color: #F87171; }
+          16.67%, 33.33% { color: #FACC15; }
+          33.34%, 50% { color: #4ADE80; }
+          50.01%, 66.66% { color: #38BDF8; }
+          66.67%, 83.33% { color: #A78BFA; }
+          83.34%, 100% { color: #F472B6; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .hero-specialist-badge,
+          .hero-photo-frame,
+          .hero-location-icon {
+            animation: none;
+          }
+          .hero-name-letter {
+            animation: none;
+          }
+          .hero-name-typing-text {
+            width: auto;
+            color: #F8FAFC;
+            border-right: 0;
+            animation: none;
+          }
         }
         @media (min-width: 992px) {
           .hero-grid {
             grid-template-columns: 1.15fr 0.85fr !important;
           }
         }
+        @media (min-width: 769px) and (max-width: 1199px) {
+          .hero-name {
+            font-size: 2.8rem !important;
+          }
+        }
         @media (max-width: 768px) {
           .hero-name {
-            font-size: 2.4rem !important;
+            font-size: clamp(1.8rem, 9vw, 2.2rem) !important;
           }
           .hero-avatar-box {
-            width: min(300px, calc(100vw - 5rem)) !important;
-            height: min(400px, calc((100vw - 5rem) * 1.33)) !important;
+            width: min(360px, calc(100vw - 3.25rem)) !important;
+            height: min(488px, calc((100vw - 3.25rem) * 1.35 + 8px)) !important;
           }
         }
       `}</style>

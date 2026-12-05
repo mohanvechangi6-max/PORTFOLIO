@@ -39,6 +39,30 @@ const timelineEvents = [
   },
 ];
 
+const timelineColors = [
+  {
+    accent: '#22D3EE',
+    background: 'linear-gradient(145deg, rgba(0, 229, 255, 0.14), rgba(37, 99, 235, 0.06))',
+    soft: 'rgba(0, 229, 255, 0.1)',
+    border: 'rgba(0, 229, 255, 0.38)',
+    glow: 'rgba(0, 229, 255, 0.3)',
+  },
+  {
+    accent: '#C084FC',
+    background: 'linear-gradient(145deg, rgba(139, 92, 246, 0.16), rgba(192, 132, 252, 0.06))',
+    soft: 'rgba(192, 132, 252, 0.1)',
+    border: 'rgba(192, 132, 252, 0.38)',
+    glow: 'rgba(192, 132, 252, 0.3)',
+  },
+  {
+    accent: '#60A5FA',
+    background: 'linear-gradient(145deg, rgba(37, 99, 235, 0.16), rgba(96, 165, 250, 0.06))',
+    soft: 'rgba(96, 165, 250, 0.1)',
+    border: 'rgba(96, 165, 250, 0.38)',
+    glow: 'rgba(96, 165, 250, 0.3)',
+  },
+];
+
 const Experience = () => {
   return (
     <section id="experience" className="section">
@@ -79,20 +103,23 @@ const Experience = () => {
 
           {/* Timeline Items */}
           <div style={{ display: 'flex', flexDirection: 'column', gap: '2.5rem' }}>
-            {timelineEvents.map((item, idx) => (
-              <motion.div
-                key={item.title}
-                initial={{ opacity: 0, x: -30 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: idx * 0.15 }}
-                style={{
-                  display: 'flex',
-                  gap: '2rem',
-                  alignItems: 'flex-start',
-                  position: 'relative',
-                }}
-              >
+            {timelineEvents.map((item, idx) => {
+              const color = timelineColors[idx % timelineColors.length];
+
+              return (
+                <motion.div
+                  key={item.title}
+                  initial={{ opacity: 0, x: -30 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.6, delay: idx * 0.15 }}
+                  style={{
+                    display: 'flex',
+                    gap: '2rem',
+                    alignItems: 'flex-start',
+                    position: 'relative',
+                  }}
+                >
                 {/* Node Orb */}
                 <div
                   style={{
@@ -101,9 +128,9 @@ const Experience = () => {
                     minWidth: '54px',
                     height: '54px',
                     borderRadius: '16px',
-                    background: '#080B1A',
-                    border: '2px solid rgba(0, 229, 255, 0.5)',
-                    boxShadow: '0 0 20px rgba(0, 229, 255, 0.35)',
+                    background: color.background,
+                    border: `2px solid ${color.border}`,
+                    boxShadow: `0 0 20px ${color.glow}`,
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
@@ -118,6 +145,8 @@ const Experience = () => {
                   style={{
                     flex: 1,
                     padding: '1.75rem',
+                    background: color.background,
+                    border: `1px solid ${color.border}`,
                   }}
                 >
                   {/* Meta row */}
@@ -138,11 +167,11 @@ const Experience = () => {
                         gap: '0.4rem',
                         fontSize: '0.8rem',
                         fontFamily: 'JetBrains Mono, monospace',
-                        color: '#00E5FF',
-                        background: 'rgba(0, 229, 255, 0.08)',
+                        color: color.accent,
+                        background: color.soft,
                         padding: '0.25rem 0.75rem',
                         borderRadius: '999px',
-                        border: '1px solid rgba(0, 229, 255, 0.25)',
+                        border: `1px solid ${color.border}`,
                       }}
                     >
                       <Calendar size={13} />
@@ -177,7 +206,7 @@ const Experience = () => {
                   <p
                     style={{
                       fontSize: '0.95rem',
-                      color: '#93C5FD',
+                      color: color.accent,
                       fontWeight: '600',
                       marginBottom: '1rem',
                     }}
@@ -205,9 +234,9 @@ const Experience = () => {
                         style={{
                           fontSize: '0.75rem',
                           fontFamily: 'JetBrains Mono, monospace',
-                          color: '#C4B5FD',
-                          background: 'rgba(139, 92, 246, 0.1)',
-                          border: '1px solid rgba(139, 92, 246, 0.25)',
+                          color: color.accent,
+                          background: color.soft,
+                          border: `1px solid ${color.border}`,
                           padding: '0.2rem 0.6rem',
                           borderRadius: '6px',
                         }}
@@ -217,8 +246,9 @@ const Experience = () => {
                     ))}
                   </div>
                 </div>
-              </motion.div>
-            ))}
+                </motion.div>
+              );
+            })}
           </div>
         </div>
       </div>

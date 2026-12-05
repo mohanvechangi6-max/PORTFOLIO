@@ -14,13 +14,14 @@ import {
 import { personalData } from '../data/portfolioData';
 
 const Contact = () => {
+  const apiBaseUrl = import.meta.env.VITE_API_BASE_URL || '/api';
   const [formData, setFormData] = useState({
     name: '',
     email: '',
     subject: '',
     message: '',
   });
-
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [statusMessage, setStatusMessage] = useState({ type: '', text: '' });
 
   const handleChange = (e) => {
@@ -30,17 +31,33 @@ const Contact = () => {
     });
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    const subject = encodeURIComponent(formData.subject);
-    const body = encodeURIComponent(
-      `Name: ${formData.name}\nEmail: ${formData.email}\n\n${formData.message}`,
-    );
-    setStatusMessage({
-      type: 'info',
-      text: 'Your email app should open with your message. Send it there to complete delivery.',
-    });
-    window.location.href = `mailto:${personalData.email}?subject=${subject}&body=${body}`;
+    setIsSubmitting(true);
+    setStatusMessage({ type: '', text: '' });
+
+    try {
+      const response = await fetch(`${apiBaseUrl}/contact`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(formData),
+      });
+      const result = await response.json();
+
+      if (!response.ok) {
+        throw new Error(result.message || 'Unable to send your message. Please try again.');
+      }
+
+      setStatusMessage({ type: 'success', text: 'Thanks! Your message has been received.' });
+      setFormData({ name: '', email: '', subject: '', message: '' });
+    } catch (error) {
+      setStatusMessage({
+        type: 'error',
+        text: error instanceof Error ? error.message : 'Unable to send your message. Please try again.',
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -75,7 +92,14 @@ const Contact = () => {
             transition={{ duration: 0.6 }}
             style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}
           >
-            <div className="glass-card" style={{ padding: '2rem' }}>
+            <div
+              className="glass-card"
+              style={{
+                padding: '2rem',
+                background: 'linear-gradient(145deg, rgba(0, 229, 255, 0.13), rgba(37, 99, 235, 0.06))',
+                border: '1px solid rgba(0, 229, 255, 0.38)',
+              }}
+            >
               <h3 style={{ fontSize: '1.35rem', fontWeight: '700', color: '#F8FAFC', marginBottom: '1.25rem' }}>
                 Contact Information
               </h3>
@@ -165,7 +189,14 @@ const Contact = () => {
             </div>
 
             {/* Social Network Glass Card */}
-            <div className="glass-card" style={{ padding: '1.75rem 2rem' }}>
+            <div
+              className="glass-card"
+              style={{
+                padding: '1.75rem 2rem',
+                background: 'linear-gradient(145deg, rgba(139, 92, 246, 0.14), rgba(192, 132, 252, 0.06))',
+                border: '1px solid rgba(192, 132, 252, 0.38)',
+              }}
+            >
               <h4 style={{ fontSize: '1.1rem', fontWeight: '700', color: '#F8FAFC', marginBottom: '0.75rem' }}>
                 Connect on Professional Channels
               </h4>
@@ -206,14 +237,18 @@ const Contact = () => {
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
             className="glass-card"
-            style={{ padding: '2.5rem' }}
+            style={{
+              padding: '2.5rem',
+              background: 'linear-gradient(145deg, rgba(16, 185, 129, 0.14), rgba(52, 211, 153, 0.06))',
+              border: '1px solid rgba(52, 211, 153, 0.38)',
+            }}
           >
             <div style={{ marginBottom: '1.75rem' }}>
               <h3 style={{ fontSize: '1.45rem', fontWeight: '700', color: '#F8FAFC', marginBottom: '0.4rem' }}>
                 Send a Direct Message
               </h3>
               <p style={{ color: '#94A3B8', fontSize: '0.9rem' }}>
-                Your default email app will open with your message ready to send.
+                Send a message directly through the portfolio contact form.
               </p>
             </div>
 
@@ -229,11 +264,13 @@ const Contact = () => {
                   display: 'flex',
                   alignItems: 'flex-start',
                   gap: '0.75rem',
-                  backgroundColor: 'rgba(0, 229, 255, 0.1)',
-                  border: '1px solid rgba(0, 229, 255, 0.35)',
-                  color: '#A5F3FC',
+                  backgroundColor: statusMessage.type === 'error' ? 'rgba(248, 113, 113, 0.1)' : 'rgba(52, 211, 153, 0.1)',
+                  border: `1px solid ${statusMessage.type === 'error' ? 'rgba(248, 113, 113, 0.4)' : 'rgba(52, 211, 153, 0.4)'}`,
+                  color: statusMessage.type === 'error' ? '#FCA5A5' : '#6EE7B7',
                   fontSize: '0.9rem',
                 }}
+                role="status"
+                aria-live="polite"
               >
                 <AlertCircle size={20} style={{ flexShrink: 0, marginTop: '2px' }} />
                 <span>{statusMessage.text}</span>
@@ -268,7 +305,7 @@ const Contact = () => {
                     padding: '0.85rem 1.1rem',
                     borderRadius: '10px',
                     background: 'rgba(8, 11, 26, 0.7)',
-                    border: '1px solid rgba(37, 99, 235, 0.3)',
+                    border: '1px solid rgba(0, 229, 255, 0.35)',
                     color: '#F8FAFC',
                     fontSize: '0.95rem',
                     outline: 'none',
@@ -279,7 +316,7 @@ const Contact = () => {
                     e.target.style.boxShadow = '0 0 12px rgba(0, 229, 255, 0.25)';
                   }}
                   onBlur={(e) => {
-                    e.target.style.borderColor = 'rgba(37, 99, 235, 0.3)';
+                    e.target.style.borderColor = 'rgba(0, 229, 255, 0.35)';
                     e.target.style.boxShadow = 'none';
                   }}
                 />
@@ -312,18 +349,18 @@ const Contact = () => {
                     padding: '0.85rem 1.1rem',
                     borderRadius: '10px',
                     background: 'rgba(8, 11, 26, 0.7)',
-                    border: '1px solid rgba(37, 99, 235, 0.3)',
+                    border: '1px solid rgba(52, 211, 153, 0.35)',
                     color: '#F8FAFC',
                     fontSize: '0.95rem',
                     outline: 'none',
                     transition: 'border-color 0.2s ease, box-shadow 0.2s ease',
                   }}
                   onFocus={(e) => {
-                    e.target.style.borderColor = '#00E5FF';
-                    e.target.style.boxShadow = '0 0 12px rgba(0, 229, 255, 0.25)';
+                    e.target.style.borderColor = '#34D399';
+                    e.target.style.boxShadow = '0 0 12px rgba(52, 211, 153, 0.25)';
                   }}
                   onBlur={(e) => {
-                    e.target.style.borderColor = 'rgba(37, 99, 235, 0.3)';
+                    e.target.style.borderColor = 'rgba(52, 211, 153, 0.35)';
                     e.target.style.boxShadow = 'none';
                   }}
                 />
@@ -356,18 +393,18 @@ const Contact = () => {
                     padding: '0.85rem 1.1rem',
                     borderRadius: '10px',
                     background: 'rgba(8, 11, 26, 0.7)',
-                    border: '1px solid rgba(37, 99, 235, 0.3)',
+                    border: '1px solid rgba(192, 132, 252, 0.35)',
                     color: '#F8FAFC',
                     fontSize: '0.95rem',
                     outline: 'none',
                     transition: 'border-color 0.2s ease, box-shadow 0.2s ease',
                   }}
                   onFocus={(e) => {
-                    e.target.style.borderColor = '#00E5FF';
-                    e.target.style.boxShadow = '0 0 12px rgba(0, 229, 255, 0.25)';
+                    e.target.style.borderColor = '#C084FC';
+                    e.target.style.boxShadow = '0 0 12px rgba(192, 132, 252, 0.25)';
                   }}
                   onBlur={(e) => {
-                    e.target.style.borderColor = 'rgba(37, 99, 235, 0.3)';
+                    e.target.style.borderColor = 'rgba(192, 132, 252, 0.35)';
                     e.target.style.boxShadow = 'none';
                   }}
                 />
@@ -400,7 +437,7 @@ const Contact = () => {
                     padding: '0.85rem 1.1rem',
                     borderRadius: '10px',
                     background: 'rgba(8, 11, 26, 0.7)',
-                    border: '1px solid rgba(37, 99, 235, 0.3)',
+                    border: '1px solid rgba(251, 191, 36, 0.35)',
                     color: '#F8FAFC',
                     fontSize: '0.95rem',
                     outline: 'none',
@@ -409,11 +446,11 @@ const Contact = () => {
                     transition: 'border-color 0.2s ease, box-shadow 0.2s ease',
                   }}
                   onFocus={(e) => {
-                    e.target.style.borderColor = '#00E5FF';
-                    e.target.style.boxShadow = '0 0 12px rgba(0, 229, 255, 0.25)';
+                    e.target.style.borderColor = '#FBBF24';
+                    e.target.style.boxShadow = '0 0 12px rgba(251, 191, 36, 0.25)';
                   }}
                   onBlur={(e) => {
-                    e.target.style.borderColor = 'rgba(37, 99, 235, 0.3)';
+                    e.target.style.borderColor = 'rgba(251, 191, 36, 0.35)';
                     e.target.style.boxShadow = 'none';
                   }}
                 />
@@ -423,15 +460,18 @@ const Contact = () => {
               <button
                 type="submit"
                 className="btn btn-primary"
+                disabled={isSubmitting}
                 style={{
                   width: '100%',
                   padding: '0.95rem',
                   fontSize: '1rem',
                   marginTop: '0.5rem',
+                  opacity: isSubmitting ? 0.7 : 1,
+                  cursor: isSubmitting ? 'wait' : 'pointer',
                 }}
               >
                 <Send size={18} />
-                <span>Open Email App</span>
+                <span>{isSubmitting ? 'Sending...' : 'Send Message'}</span>
               </button>
             </form>
           </motion.div>

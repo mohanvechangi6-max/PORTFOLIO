@@ -16,6 +16,12 @@ const cardVariants = {
   }),
 };
 
+const languageColors = [
+  { background: 'rgba(16, 185, 129, 0.12)', border: 'rgba(52, 211, 153, 0.3)' },
+  { background: 'rgba(248, 113, 113, 0.12)', border: 'rgba(248, 113, 113, 0.3)' },
+  { background: 'rgba(250, 204, 21, 0.12)', border: 'rgba(250, 204, 21, 0.3)' },
+];
+
 const About = () => {
   return (
     <section id="about" className="section">
@@ -48,7 +54,11 @@ const About = () => {
             whileInView="visible"
             viewport={{ once: true, margin: '-50px' }}
             className="glass-card"
-            style={{ padding: '2rem' }}
+            style={{
+              padding: '2rem',
+              background: 'linear-gradient(145deg, rgba(37, 99, 235, 0.2), rgba(0, 229, 255, 0.07))',
+              border: '1px solid rgba(0, 229, 255, 0.42)',
+            }}
           >
             <div
               style={{
@@ -94,7 +104,11 @@ const About = () => {
             whileInView="visible"
             viewport={{ once: true, margin: '-50px' }}
             className="glass-card"
-            style={{ padding: '2rem' }}
+            style={{
+              padding: '2rem',
+              background: 'linear-gradient(145deg, rgba(16, 185, 129, 0.2), rgba(34, 197, 94, 0.07))',
+              border: '1px solid rgba(52, 211, 153, 0.42)',
+            }}
           >
             <div
               style={{
@@ -140,7 +154,11 @@ const About = () => {
             whileInView="visible"
             viewport={{ once: true, margin: '-50px' }}
             className="glass-card"
-            style={{ padding: '2rem' }}
+            style={{
+              padding: '2rem',
+              background: 'linear-gradient(145deg, rgba(139, 92, 246, 0.2), rgba(236, 72, 153, 0.07))',
+              border: '1px solid rgba(167, 139, 250, 0.44)',
+            }}
           >
             <div
               style={{
@@ -169,25 +187,28 @@ const About = () => {
             </p>
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem', marginBottom: '1.25rem' }}>
-              {personalData.languages.map((lang, idx) => (
-                <div
-                  key={idx}
-                  style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'space-between',
-                    padding: '0.5rem 0.85rem',
-                    borderRadius: '8px',
-                    background: 'rgba(255, 255, 255, 0.03)',
-                    border: '1px solid rgba(255, 255, 255, 0.05)',
-                  }}
-                >
-                  <span style={{ fontSize: '0.9rem', color: '#F8FAFC' }}>{lang.split(' ')[0]}</span>
-                  <span style={{ fontSize: '0.78rem', color: '#94A3B8', fontFamily: 'JetBrains Mono, monospace' }}>
-                    {lang.split(' ')[1] || 'Fluent'}
-                  </span>
-                </div>
-              ))}
+              {personalData.languages.map((lang, idx) => {
+                const color = languageColors[idx % languageColors.length];
+                return (
+                  <div
+                    key={idx}
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'space-between',
+                      padding: '0.5rem 0.85rem',
+                      borderRadius: '8px',
+                      background: color.background,
+                      border: `1px solid ${color.border}`,
+                    }}
+                  >
+                    <span style={{ fontSize: '0.9rem', color: '#F8FAFC' }}>{lang.split(' ')[0]}</span>
+                    <span style={{ fontSize: '0.78rem', color: '#94A3B8', fontFamily: 'JetBrains Mono, monospace' }}>
+                      {lang.split(' ')[1] || 'Fluent'}
+                    </span>
+                  </div>
+                );
+              })}
             </div>
 
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: '#A78BFA', fontSize: '0.85rem' }}>
@@ -206,8 +227,8 @@ const About = () => {
           className="glass-card"
           style={{
             padding: '2rem 2.5rem',
-            background: 'linear-gradient(135deg, rgba(37, 99, 235, 0.12) 0%, rgba(139, 92, 246, 0.12) 100%)',
-            border: '1px solid rgba(0, 229, 255, 0.3)',
+            background: 'linear-gradient(135deg, rgba(245, 158, 11, 0.18) 0%, rgba(234, 179, 8, 0.08) 100%)',
+            border: '1px solid rgba(250, 204, 21, 0.42)',
           }}
         >
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '1.5rem' }}>

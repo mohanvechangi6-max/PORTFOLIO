@@ -166,8 +166,9 @@ const Resume = () => {
             maxWidth: '900px',
             margin: '0 auto',
             padding: '3rem 2.5rem',
-            border: '1px solid rgba(0, 229, 255, 0.3)',
-            boxShadow: '0 20px 50px rgba(8, 11, 26, 0.8), 0 0 35px rgba(37, 99, 235, 0.2)',
+            background: 'linear-gradient(145deg, rgba(139, 92, 246, 0.14), rgba(37, 99, 235, 0.08))',
+            border: '1px solid rgba(167, 139, 250, 0.4)',
+            boxShadow: '0 20px 50px rgba(8, 11, 26, 0.8), 0 0 35px rgba(139, 92, 246, 0.2)',
           }}
         >
           <div

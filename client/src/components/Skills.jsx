@@ -25,19 +25,62 @@ const iconMap = {
   Code2: <Code2 size={18} color="#00E5FF" />,
   Layout: <Layout size={18} color="#00E5FF" />,
   Smartphone: <Smartphone size={18} color="#00E5FF" />,
-  Server: <Server size={18} color="#38BDF8" />,
-  Cpu: <Cpu size={18} color="#38BDF8" />,
-  Database: <Database size={18} color="#38BDF8" />,
-  FileSpreadsheet: <FileSpreadsheet size={18} color="#38BDF8" />,
-  Terminal: <Terminal size={18} color="#A78BFA" />,
-  Layers: <Layers size={18} color="#A78BFA" />,
-  Grid: <Grid size={18} color="#A78BFA" />,
-  Brain: <Brain size={18} color="#A78BFA" />,
-  GitBranch: <GitBranch size={18} color="#34D399" />,
-  Network: <Network size={18} color="#34D399" />,
-  Zap: <Zap size={18} color="#34D399" />,
-  Cloud: <Cloud size={18} color="#34D399" />,
+  Server: <Server size={18} color="#34D399" />,
+  Cpu: <Cpu size={18} color="#34D399" />,
+  Database: <Database size={18} color="#34D399" />,
+  FileSpreadsheet: <FileSpreadsheet size={18} color="#34D399" />,
+  Terminal: <Terminal size={18} color="#C084FC" />,
+  Layers: <Layers size={18} color="#C084FC" />,
+  Grid: <Grid size={18} color="#C084FC" />,
+  Brain: <Brain size={18} color="#C084FC" />,
+  GitBranch: <GitBranch size={18} color="#FBBF24" />,
+  Network: <Network size={18} color="#FBBF24" />,
+  Zap: <Zap size={18} color="#FBBF24" />,
+  Cloud: <Cloud size={18} color="#FBBF24" />,
 };
+
+const categoryColors = [
+  {
+    accent: '#00E5FF',
+    background: 'linear-gradient(145deg, rgba(0, 229, 255, 0.16), rgba(37, 99, 235, 0.08))',
+    border: 'rgba(0, 229, 255, 0.4)',
+    soft: 'rgba(0, 229, 255, 0.12)',
+    progress: 'linear-gradient(90deg, #2563EB, #00E5FF)',
+    glow: 'rgba(0, 229, 255, 0.4)',
+  },
+  {
+    accent: '#34D399',
+    background: 'linear-gradient(145deg, rgba(16, 185, 129, 0.17), rgba(20, 184, 166, 0.07))',
+    border: 'rgba(52, 211, 153, 0.4)',
+    soft: 'rgba(52, 211, 153, 0.12)',
+    progress: 'linear-gradient(90deg, #059669, #34D399)',
+    glow: 'rgba(52, 211, 153, 0.38)',
+  },
+  {
+    accent: '#C084FC',
+    background: 'linear-gradient(145deg, rgba(139, 92, 246, 0.18), rgba(192, 132, 252, 0.07))',
+    border: 'rgba(192, 132, 252, 0.42)',
+    soft: 'rgba(192, 132, 252, 0.12)',
+    progress: 'linear-gradient(90deg, #7C3AED, #C084FC)',
+    glow: 'rgba(192, 132, 252, 0.38)',
+  },
+  {
+    accent: '#FBBF24',
+    background: 'linear-gradient(145deg, rgba(245, 158, 11, 0.17), rgba(234, 179, 8, 0.07))',
+    border: 'rgba(251, 191, 36, 0.42)',
+    soft: 'rgba(251, 191, 36, 0.12)',
+    progress: 'linear-gradient(90deg, #D97706, #FBBF24)',
+    glow: 'rgba(251, 191, 36, 0.38)',
+  },
+];
+
+const inventoryColors = [
+  { background: 'rgba(0, 229, 255, 0.12)', border: 'rgba(0, 229, 255, 0.35)', text: '#67E8F9' },
+  { background: 'rgba(52, 211, 153, 0.12)', border: 'rgba(52, 211, 153, 0.35)', text: '#6EE7B7' },
+  { background: 'rgba(192, 132, 252, 0.12)', border: 'rgba(192, 132, 252, 0.35)', text: '#D8B4FE' },
+  { background: 'rgba(251, 191, 36, 0.12)', border: 'rgba(251, 191, 36, 0.35)', text: '#FDE68A' },
+  { background: 'rgba(248, 113, 113, 0.12)', border: 'rgba(248, 113, 113, 0.35)', text: '#FCA5A5' },
+];
 
 const Skills = () => {
   return (
@@ -62,16 +105,23 @@ const Skills = () => {
             gap: '1.75rem',
           }}
         >
-          {personalData.skills.map((categoryGroup, catIndex) => (
-            <motion.div
-              key={categoryGroup.category}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: catIndex * 0.12 }}
-              className="glass-card"
-              style={{ padding: '1.75rem' }}
-            >
+          {personalData.skills.map((categoryGroup, catIndex) => {
+            const color = categoryColors[catIndex % categoryColors.length];
+
+            return (
+              <motion.div
+                key={categoryGroup.category}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: catIndex * 0.12 }}
+                className="glass-card"
+                style={{
+                  padding: '1.75rem',
+                  background: color.background,
+                  border: `1px solid ${color.border}`,
+                }}
+              >
               <div
                 style={{
                   display: 'flex',
@@ -79,7 +129,7 @@ const Skills = () => {
                   justifyContent: 'space-between',
                   marginBottom: '1.5rem',
                   paddingBottom: '0.85rem',
-                  borderBottom: '1px solid rgba(255, 255, 255, 0.08)',
+                  borderBottom: `1px solid ${color.border}`,
                 }}
               >
                 <h3 style={{ fontSize: '1.15rem', fontWeight: '700', color: '#F8FAFC' }}>
@@ -89,11 +139,11 @@ const Skills = () => {
                   style={{
                     fontSize: '0.75rem',
                     fontFamily: 'JetBrains Mono, monospace',
-                    color: '#00E5FF',
-                    background: 'rgba(0, 229, 255, 0.1)',
+                    color: color.accent,
+                    background: color.soft,
                     padding: '0.2rem 0.6rem',
                     borderRadius: '999px',
-                    border: '1px solid rgba(0, 229, 255, 0.25)',
+                    border: `1px solid ${color.border}`,
                   }}
                 >
                   {categoryGroup.items.length} Techs
@@ -118,7 +168,8 @@ const Skills = () => {
                             width: '28px',
                             height: '28px',
                             borderRadius: '8px',
-                            background: 'rgba(255, 255, 255, 0.04)',
+                            background: color.soft,
+                            border: `1px solid ${color.border}`,
                             display: 'flex',
                             alignItems: 'center',
                             justifyContent: 'center',
@@ -134,7 +185,7 @@ const Skills = () => {
                         style={{
                           fontSize: '0.82rem',
                           fontFamily: 'JetBrains Mono, monospace',
-                          color: '#94A3B8',
+                          color: color.accent,
                           fontWeight: '500',
                         }}
                       >
@@ -147,7 +198,7 @@ const Skills = () => {
                       style={{
                         width: '100%',
                         height: '7px',
-                        backgroundColor: 'rgba(255, 255, 255, 0.06)',
+                        backgroundColor: color.soft,
                         borderRadius: '999px',
                         overflow: 'hidden',
                         position: 'relative',
@@ -160,15 +211,8 @@ const Skills = () => {
                         transition={{ duration: 1.2, ease: 'easeOut', delay: 0.2 }}
                         style={{
                           height: '100%',
-                          background:
-                            catIndex === 0
-                              ? 'linear-gradient(90deg, #2563EB, #00E5FF)'
-                              : catIndex === 1
-                              ? 'linear-gradient(90deg, #00E5FF, #38BDF8)'
-                              : catIndex === 2
-                              ? 'linear-gradient(90deg, #38BDF8, #8B5CF6)'
-                              : 'linear-gradient(90deg, #8B5CF6, #10B981)',
-                          boxShadow: '0 0 10px rgba(0, 229, 255, 0.4)',
+                          background: color.progress,
+                          boxShadow: `0 0 10px ${color.glow}`,
                           borderRadius: '999px',
                         }}
                       />
@@ -176,8 +220,9 @@ const Skills = () => {
                   </div>
                 ))}
               </div>
-            </motion.div>
-          ))}
+              </motion.div>
+            );
+          })}
         </div>
 
         {/* Skill Badges Quick Shelf */}
@@ -224,11 +269,23 @@ const Skills = () => {
               'Tailwind CSS',
               'Vite',
               'Responsive Design',
-            ].map((badgeText) => (
-              <span key={badgeText} className="badge">
-                {badgeText}
-              </span>
-            ))}
+            ].map((badgeText, index) => {
+              const color = inventoryColors[index % inventoryColors.length];
+
+              return (
+                <span
+                  key={badgeText}
+                  className="badge"
+                  style={{
+                    background: color.background,
+                    borderColor: color.border,
+                    color: color.text,
+                  }}
+                >
+                  {badgeText}
+                </span>
+              );
+            })}
           </div>
         </div>
       </div>
