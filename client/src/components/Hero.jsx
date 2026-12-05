@@ -342,7 +342,7 @@ const Hero = () => {
         }
         @keyframes odeToJoyLetter {
           0%, 100% { transform: translateY(0); filter: brightness(1); }
-          22% { transform: translateY(-7px); filter: brightness(1.2); }
+          22% { transform: translateY(var(--name-bounce-height, -7px)); filter: brightness(1.2); }
           44% { transform: translateY(0); filter: brightness(1); }
         }
         .hero-specialist-badge {
@@ -360,6 +360,7 @@ const Hero = () => {
           white-space: nowrap;
         }
         .hero-name-letter {
+          --name-bounce-height: -7px;
           display: inline-block;
           animation: odeToJoyLetter 2.4s ease-in-out infinite;
         }
@@ -393,7 +394,8 @@ const Hero = () => {
             animation: none;
           }
           .hero-name-letter {
-            animation: none;
+            --name-bounce-height: -3px;
+            animation-duration: 3.6s;
           }
           .hero-name-typing-text {
             width: auto;
