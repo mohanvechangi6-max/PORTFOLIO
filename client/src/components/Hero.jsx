@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
-import { ArrowRight, Mail, Sparkles, MapPin, Award, CheckCircle2 } from 'lucide-react';
+import { ArrowRight, Mail, Sparkles, MapPin, Award } from 'lucide-react';
 import { personalData } from '../data/portfolioData';
 
 const roleColors = ['#4ADE80', '#F87171', '#FACC15', '#60A5FA', '#C084FC'];
@@ -278,7 +278,6 @@ const Hero = () => {
                   </div>
                 </div>
 
-                {/* Floating pill badge */}
                 <div
                   className="hero-specialist-badge"
                   style={{
@@ -318,10 +317,6 @@ const Hero = () => {
           0%, 100% { opacity: 1; }
           50% { opacity: 0.55; }
         }
-        @keyframes locationPulse {
-          0%, 100% { opacity: 1; transform: scale(1); }
-          50% { opacity: 0.4; transform: scale(1.16); }
-        }
         @keyframes nameTyping {
           0%, 6% { width: 0; }
           42%, 70% { width: 15ch; }
@@ -330,6 +325,10 @@ const Hero = () => {
         @keyframes nameCursorBlink {
           0%, 49% { border-color: #F8FAFC; }
           50%, 100% { border-color: transparent; }
+        }
+        @keyframes locationPulse {
+          0%, 100% { opacity: 1; transform: scale(1); }
+          50% { opacity: 0.4; transform: scale(1.16); }
         }
         @keyframes gradientShift {
           0% { background-position: 0% 50%; }
@@ -350,19 +349,6 @@ const Hero = () => {
         }
         .hero-photo-frame {
           animation: gradientShift 8s ease infinite, heroPhotoFloat 6s ease-in-out infinite;
-        }
-        .hero-location-icon {
-          transform-origin: center;
-          animation: locationPulse 1.8s ease-in-out infinite;
-        }
-        .hero-name-word {
-          display: inline-block;
-          white-space: nowrap;
-        }
-        .hero-name-letter {
-          --name-bounce-height: -7px;
-          display: inline-block;
-          animation: odeToJoyLetter 2.4s ease-in-out infinite;
         }
         .hero-name-typing {
           width: 15ch;
@@ -386,6 +372,19 @@ const Hero = () => {
           50.01%, 66.66% { color: #38BDF8; }
           66.67%, 83.33% { color: #A78BFA; }
           83.34%, 100% { color: #F472B6; }
+        }
+        .hero-location-icon {
+          transform-origin: center;
+          animation: locationPulse 1.8s ease-in-out infinite;
+        }
+        .hero-name-word {
+          display: inline-block;
+          white-space: nowrap;
+        }
+        .hero-name-letter {
+          --name-bounce-height: -7px;
+          display: inline-block;
+          animation: odeToJoyLetter 2.4s ease-in-out infinite;
         }
         @media (prefers-reduced-motion: reduce) {
           .hero-specialist-badge,

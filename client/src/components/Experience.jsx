@@ -37,6 +37,36 @@ const timelineEvents = [
     tags: ['Quantitative Analysis', 'Statistical Modeling', 'Business Management'],
     icon: <GraduationCap size={20} color="#2563EB" />,
   },
+  {
+    type: 'education',
+    title: 'Bachelor of Commerce (B.Com)',
+    organization: 'Govt. Degree College, Chintapalli',
+    period: 'Mar 2021 – Oct 2023',
+    location: 'Chintapalli, Andhra Pradesh',
+    description: 'Andhra University · CGPA: 6.57',
+    tags: ['Commerce', 'Andhra University', 'CGPA: 6.57'],
+    icon: <GraduationCap size={20} color="#34D399" />,
+  },
+  {
+    type: 'education',
+    title: 'CEC (Intermediate)',
+    organization: 'Govt. Junior College, Chintapalli',
+    period: 'Jul 2017 – Apr 2019',
+    location: 'Chintapalli, Andhra Pradesh',
+    description: 'Board of Intermediate Education · CGPA: 6.80',
+    tags: ['CEC', 'Intermediate', 'CGPA: 6.80'],
+    icon: <GraduationCap size={20} color="#FBBF24" />,
+  },
+  {
+    type: 'education',
+    title: 'SSC',
+    organization: 'CA High School, Koyyuru',
+    period: 'Mar 2017',
+    location: 'Koyyuru, Andhra Pradesh',
+    description: 'Board of Secondary Education · CGPA: 7.5',
+    tags: ['Secondary Education', 'CGPA: 7.5'],
+    icon: <GraduationCap size={20} color="#F472B6" />,
+  },
 ];
 
 const timelineColors = [
