@@ -93,6 +93,16 @@ export const personalData = {
     },
     {
       _id: '2',
+      title: 'Alluri TribalNova',
+      description: 'Community platform for the tribal regions of Alluri Sitarama Raju district, showcasing local culture, tourism, tribal products and welfare information in a modern bilingual (Telugu/English) experience.',
+      technologies: ['React.js', 'Node.js', 'Express.js', 'MongoDB', 'REST API'],
+      githubUrl: 'https://github.com/mohanvechangi6-max',
+      liveDemoUrl: 'https://tribal-nova-frontend.onrender.com',
+      image: 'https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1200&q=80',
+      tag: 'Community & Culture',
+    },
+    {
+      _id: '3',
       title: 'Aarogya Drishti',
       description: 'Comprehensive healthcare management system connecting patients with medical services, electronic health records, predictive health analysis, and doctor scheduling.',
       technologies: ['React.js', 'Node.js', 'Express.js', 'MongoDB', 'Python', 'Pandas'],
@@ -102,7 +112,7 @@ export const personalData = {
       tag: 'Healthcare & ML',
     },
     {
-      _id: '3',
+      _id: '4',
       title: 'EcoWear Marketplace',
       description: 'Sustainable e-commerce platform promoting circular fashion, vendor storefronts, dynamic cart management, and verified carbon footprint transparency.',
       technologies: ['React.js', 'Node.js', 'Express.js', 'MongoDB', 'Tailwind', 'Stripe'],
@@ -112,7 +122,7 @@ export const personalData = {
       tag: 'E-Commerce',
     },
     {
-      _id: '4',
+      _id: '5',
       title: 'Civic Pulse',
       description: 'Citizen empowerment and grievance resolution portal featuring interactive municipal reporting, status trackers, and direct communication channels with authorities.',
       technologies: ['React.js', 'Node.js', 'Express.js', 'MongoDB', 'REST APIs', 'Charts'],
