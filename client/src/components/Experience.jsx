@@ -1,6 +1,6 @@
 import React from 'react';
-import { motion } from 'framer-motion';
 import { Calendar, MapPin, Award, GraduationCap, Briefcase, ChevronRight } from 'lucide-react';
+import { DrawLine, Reveal, RiseTitle, riseIn } from './Motion';
 import { personalData } from '../data/portfolioData';
 
 const timelineEvents = [
@@ -95,17 +95,17 @@ const timelineColors = [
 
 const Experience = () => {
   return (
-    <section id="experience" className="section">
+    <section className="section">
       <div className="container">
         {/* Header */}
         <div className="section-header">
-          <span className="section-subtitle">Chronology</span>
-          <h2 className="section-title">
+          <Reveal as="span" className="section-subtitle" {...riseIn} transition={{ duration: 0.6 }}>Chronology</Reveal>
+          <RiseTitle>
             Education & <span className="gradient-text">Milestones</span>
-          </h2>
-          <p className="section-desc">
+          </RiseTitle>
+          <Reveal as="p" className="section-desc" {...riseIn}>
             An overview of my academic foundation, competitive hackathon recognitions, and engineering fellowship trajectory.
-          </p>
+          </Reveal>
         </div>
 
         {/* Vertical Timeline */}
@@ -118,7 +118,7 @@ const Experience = () => {
           }}
         >
           {/* Central neon glowing spine */}
-          <div
+          <DrawLine
             style={{
               position: 'absolute',
               top: '15px',
@@ -137,11 +137,10 @@ const Experience = () => {
               const color = timelineColors[idx % timelineColors.length];
 
               return (
-                <motion.div
+                <Reveal
                   key={item.title}
                   initial={{ opacity: 0, x: -30 }}
                   whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true }}
                   transition={{ duration: 0.6, delay: idx * 0.15 }}
                   style={{
                     display: 'flex',
@@ -276,7 +275,7 @@ const Experience = () => {
                     ))}
                   </div>
                 </div>
-                </motion.div>
+                </Reveal>
               );
             })}
           </div>

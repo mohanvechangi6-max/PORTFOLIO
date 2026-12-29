@@ -11,6 +11,7 @@ import {
   MessageSquare,
   Sparkles,
 } from 'lucide-react';
+import { Reveal, RiseTitle, riseIn } from './Motion';
 import { personalData } from '../data/portfolioData';
 
 const Contact = () => {
@@ -61,17 +62,17 @@ const Contact = () => {
   };
 
   return (
-    <section id="contact" className="section">
+    <section className="section">
       <div className="container">
         {/* Header */}
         <div className="section-header">
-          <span className="section-subtitle">Get In Touch</span>
-          <h2 className="section-title">
+          <Reveal as="span" className="section-subtitle" {...riseIn} transition={{ duration: 0.6 }}>Get In Touch</Reveal>
+          <RiseTitle>
             Let's Build Something <span className="gradient-text">Exceptional</span>
-          </h2>
-          <p className="section-desc">
+          </RiseTitle>
+          <Reveal as="p" className="section-desc" {...riseIn}>
             Have an open role, an engineering project, or want to discuss full-stack software development? Reach out via the form below or connect through social channels.
-          </p>
+          </Reveal>
         </div>
 
         {/* Contact Layout */}
@@ -85,10 +86,9 @@ const Contact = () => {
           className="contact-layout"
         >
           {/* Left Column: Direct Info & Social Cards */}
-          <motion.div
+          <Reveal
             initial={{ opacity: 0, x: -30 }}
             whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
             transition={{ duration: 0.6 }}
             style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}
           >
@@ -228,13 +228,12 @@ const Contact = () => {
                 </a>
               </div>
             </div>
-          </motion.div>
+          </Reveal>
 
           {/* Right Column: Contact Form */}
-          <motion.div
+          <Reveal
             initial={{ opacity: 0, x: 30 }}
             whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
             transition={{ duration: 0.6 }}
             className="glass-card"
             style={{
@@ -474,7 +473,7 @@ const Contact = () => {
                 <span>{isSubmitting ? 'Sending...' : 'Send Message'}</span>
               </button>
             </form>
-          </motion.div>
+          </Reveal>
         </div>
       </div>
     </section>

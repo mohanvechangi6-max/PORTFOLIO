@@ -1,5 +1,4 @@
 import React from 'react';
-import { motion } from 'framer-motion';
 import {
   Atom,
   Code2,
@@ -18,6 +17,7 @@ import {
   Zap,
   Cloud,
 } from 'lucide-react';
+import { Reveal, RiseTitle, riseIn } from './Motion';
 import { personalData } from '../data/portfolioData';
 
 const iconMap = {
@@ -84,17 +84,17 @@ const inventoryColors = [
 
 const Skills = () => {
   return (
-    <section id="skills" className="section" style={{ position: 'relative' }}>
+    <section className="section" style={{ position: 'relative' }}>
       <div className="container">
         {/* Header */}
         <div className="section-header">
-          <span className="section-subtitle">Technical Proficiency</span>
-          <h2 className="section-title">
+          <Reveal as="span" className="section-subtitle" {...riseIn} transition={{ duration: 0.6 }}>Technical Proficiency</Reveal>
+          <RiseTitle>
             Skills & <span className="gradient-text">Core Technologies</span>
-          </h2>
-          <p className="section-desc">
+          </RiseTitle>
+          <Reveal as="p" className="section-desc" {...riseIn}>
             Equipped with modern full-stack web technologies, database architectures, and computational data analysis tools.
-          </p>
+          </Reveal>
         </div>
 
         {/* 4 Categorized Skill Panels */}
@@ -109,11 +109,10 @@ const Skills = () => {
             const color = categoryColors[catIndex % categoryColors.length];
 
             return (
-              <motion.div
+              <Reveal
                 key={categoryGroup.category}
-                initial={{ opacity: 0, y: 30 }}
+                initial={{ opacity: 0, y: 90 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: catIndex * 0.12 }}
                 className="glass-card"
                 style={{
@@ -204,10 +203,9 @@ const Skills = () => {
                         position: 'relative',
                       }}
                     >
-                      <motion.div
+                      <Reveal
                         initial={{ width: 0 }}
                         whileInView={{ width: `${skill.level}%` }}
-                        viewport={{ once: true }}
                         transition={{ duration: 1.2, ease: 'easeOut', delay: 0.2 }}
                         style={{
                           height: '100%',
@@ -220,7 +218,7 @@ const Skills = () => {
                   </div>
                 ))}
               </div>
-              </motion.div>
+              </Reveal>
             );
           })}
         </div>

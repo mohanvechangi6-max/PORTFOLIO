@@ -23,19 +23,10 @@ const Navbar = () => {
 
       // Section spy
       const sections = navItems.map((item) => item.href.substring(1));
-      const scrollPosition = window.scrollY + 200;
-
-      for (const section of sections) {
-        const el = document.getElementById(section);
-        if (el) {
-          const top = el.offsetTop;
-          const height = el.offsetHeight;
-          if (scrollPosition >= top && scrollPosition < top + height) {
-            setActiveSection(section);
-            break;
-          }
-        }
-      }
+      const current = sections.findLast(
+        (section) => document.getElementById(section)?.getBoundingClientRect().top <= window.innerHeight * 0.4
+      );
+      setActiveSection(current || 'home');
     };
 
     window.addEventListener('scroll', handleScroll);

@@ -79,9 +79,15 @@ const ParticleBackground = () => {
       animationFrameId = requestAnimationFrame(draw);
     };
 
-    draw();
+    // Each panel has its own canvas, so only animate the ones on screen
+    const observer = new IntersectionObserver(([entry]) => {
+      cancelAnimationFrame(animationFrameId);
+      if (entry.isIntersecting) draw();
+    });
+    observer.observe(canvas);
 
     return () => {
+      observer.disconnect();
       window.removeEventListener('resize', handleResize);
       cancelAnimationFrame(animationFrameId);
     };
@@ -91,11 +97,12 @@ const ParticleBackground = () => {
     <canvas
       ref={canvasRef}
       style={{
-        position: 'fixed',
+        position: 'sticky',
+        display: 'block',
         top: 0,
-        left: 0,
         width: '100%',
-        height: '100%',
+        height: '100vh',
+        marginBottom: '-100vh',
         pointerEvents: 'none',
         zIndex: 1,
         opacity: 0.75,

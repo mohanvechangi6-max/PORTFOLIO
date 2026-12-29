@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
-import { motion } from 'framer-motion';
 import { Github, ExternalLink, Layers, ArrowUpRight } from 'lucide-react';
+import { Reveal, RiseTitle, riseIn } from './Motion';
 import { personalData } from '../data/portfolioData';
 
 // 3D Tilt Card Component
@@ -27,10 +27,9 @@ const ProjectCard = ({ project, index }) => {
   };
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 35 }}
+    <Reveal
+      initial={{ opacity: 0, y: 90 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
       transition={{ duration: 0.6, delay: index * 0.15 }}
       style={{
         perspective: 1000,
@@ -228,7 +227,7 @@ const ProjectCard = ({ project, index }) => {
           </div>
         </div>
       </div>
-    </motion.div>
+    </Reveal>
   );
 };
 
@@ -236,17 +235,17 @@ const Projects = () => {
   const projectsList = personalData.projects;
 
   return (
-    <section id="projects" className="section">
+    <section className="section">
       <div className="container">
         {/* Header */}
         <div className="section-header">
-          <span className="section-subtitle">Portfolio Showcase</span>
-          <h2 className="section-title">
+          <Reveal as="span" className="section-subtitle" {...riseIn} transition={{ duration: 0.6 }}>Portfolio Showcase</Reveal>
+          <RiseTitle>
             Featured <span className="gradient-text">Engineering Projects</span>
-          </h2>
-          <p className="section-desc">
+          </RiseTitle>
+          <Reveal as="p" className="section-desc" {...riseIn}>
             Explore scalable full-stack web applications, healthcare management suites, and civic empowerment platforms engineered with the MERN stack.
-          </p>
+          </Reveal>
 
         </div>
 

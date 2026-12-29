@@ -58,7 +58,7 @@ const Hero = () => {
   }, [displayedText, isDeleting, currentRoleIndex]);
 
   return (
-    <section id="home" className="section" style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', paddingTop: '8.5rem', paddingBottom: '4rem' }}>
+    <section className="section" style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', paddingTop: '8.5rem', paddingBottom: '4rem' }}>
       <div className="container">
         <div style={{ display: 'grid', gridTemplateColumns: '1fr', gap: '3.5rem', alignItems: 'center' }} className="hero-grid">
           

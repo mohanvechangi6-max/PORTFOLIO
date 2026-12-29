@@ -1,10 +1,10 @@
 import React from 'react';
-import { motion } from 'framer-motion';
 import { GraduationCap, Target, Globe2, Compass, CheckCircle2, Award, Sparkles } from 'lucide-react';
+import { Reveal, RiseTitle, riseIn } from './Motion';
 import { personalData } from '../data/portfolioData';
 
 const cardVariants = {
-  hidden: { opacity: 0, y: 30 },
+  hidden: { opacity: 0, y: 90 },
   visible: (i) => ({
     opacity: 1,
     y: 0,
@@ -24,17 +24,17 @@ const languageColors = [
 
 const About = () => {
   return (
-    <section id="about" className="section">
+    <section className="section">
       <div className="container">
         {/* Section Header */}
         <div className="section-header">
-          <span className="section-subtitle">Profile & Background</span>
-          <h2 className="section-title">
+          <Reveal as="span" className="section-subtitle" {...riseIn} transition={{ duration: 0.6 }}>Profile & Background</Reveal>
+          <RiseTitle>
             Driven by Innovation, <span className="gradient-text">Grounded in Execution</span>
-          </h2>
-          <p className="section-desc">
+          </RiseTitle>
+          <Reveal as="p" className="section-desc" {...riseIn}>
             A versatile Full-Stack MERN developer blending rigorous analytical acumen with modern software engineering practices to architect responsive, high-performance web products.
-          </p>
+          </Reveal>
         </div>
 
         {/* 3 Glassmorphism Cards Grid */}
@@ -47,12 +47,11 @@ const About = () => {
           }}
         >
           {/* Card 1: Academic & Analytical Core */}
-          <motion.div
+          <Reveal
             custom={0}
             variants={cardVariants}
             initial="hidden"
             whileInView="visible"
-            viewport={{ once: true, margin: '-50px' }}
             className="glass-card"
             style={{
               padding: '2rem',
@@ -94,15 +93,14 @@ const About = () => {
               <CheckCircle2 size={16} />
               <span>Statistical & Logical Rigor</span>
             </div>
-          </motion.div>
+          </Reveal>
 
           {/* Card 2: Career Goals & Vision */}
-          <motion.div
+          <Reveal
             custom={1}
             variants={cardVariants}
             initial="hidden"
             whileInView="visible"
-            viewport={{ once: true, margin: '-50px' }}
             className="glass-card"
             style={{
               padding: '2rem',
@@ -144,15 +142,14 @@ const About = () => {
               <CheckCircle2 size={16} />
               <span>MERN Stack Production Ready</span>
             </div>
-          </motion.div>
+          </Reveal>
 
           {/* Card 3: Multilingual & Cultural Aptitude */}
-          <motion.div
+          <Reveal
             custom={2}
             variants={cardVariants}
             initial="hidden"
             whileInView="visible"
-            viewport={{ once: true, margin: '-50px' }}
             className="glass-card"
             style={{
               padding: '2rem',
@@ -215,14 +212,13 @@ const About = () => {
               <CheckCircle2 size={16} />
               <span>Visakhapatnam, Andhra Pradesh</span>
             </div>
-          </motion.div>
+          </Reveal>
         </div>
 
         {/* Highlight Banner: Fellowship & Hackathon */}
-        <motion.div
+        <Reveal
           initial={{ opacity: 0, y: 25 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
           transition={{ duration: 0.7 }}
           className="glass-card"
           style={{
@@ -266,7 +262,7 @@ const About = () => {
               <Sparkles size={16} />
             </a>
           </div>
-        </motion.div>
+        </Reveal>
       </div>
     </section>
   );

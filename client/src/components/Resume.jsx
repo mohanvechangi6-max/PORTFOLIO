@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
-import { motion } from 'framer-motion';
 import { FileText, Download, CheckCircle, Eye, Sparkles, ExternalLink } from 'lucide-react';
+import { Reveal, RiseTitle, riseIn } from './Motion';
 import { personalData } from '../data/portfolioData';
 
 const Resume = () => {
@@ -142,24 +142,23 @@ const Resume = () => {
   };
 
   return (
-    <section id="resume" className="section">
+    <section className="section">
       <div className="container">
         {/* Header */}
         <div className="section-header">
-          <span className="section-subtitle">Curriculum Vitae</span>
-          <h2 className="section-title">
+          <Reveal as="span" className="section-subtitle" {...riseIn} transition={{ duration: 0.6 }}>Curriculum Vitae</Reveal>
+          <RiseTitle>
             Professional <span className="gradient-text">Resume & Dossier</span>
-          </h2>
-          <p className="section-desc">
+          </RiseTitle>
+          <Reveal as="p" className="section-desc" {...riseIn}>
             Download or view my complete technical credentials, academic records, project accomplishments, and fellowship recognitions.
-          </p>
+          </Reveal>
         </div>
 
         {/* Resume Glass Container */}
-        <motion.div
+        <Reveal
           initial={{ opacity: 0, scale: 0.96 }}
           whileInView={{ opacity: 1, scale: 1 }}
-          viewport={{ once: true }}
           transition={{ duration: 0.6 }}
           className="glass-card"
           style={{
@@ -290,7 +289,7 @@ const Resume = () => {
               </button>
             </div>
           </div>
-        </motion.div>
+        </Reveal>
       </div>
     </section>
   );
