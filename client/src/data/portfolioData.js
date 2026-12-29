@@ -93,6 +93,16 @@ export const personalData = {
     },
     {
       _id: '2',
+      title: 'Kommineni Hospital Management System',
+      description: 'Hospital website and management platform where patients explore departments and doctors, book appointments and manage their documents, while staff handle content, appointments and enquiries from an admin dashboard.',
+      technologies: ['React.js', 'TypeScript', 'Node.js', 'Express.js', 'MongoDB', 'Tailwind CSS'],
+      githubUrl: 'https://github.com/mohanvechangi6-max/Kommineni-Hospital-management-system',
+      liveDemoUrl: 'https://kommineni-hospital-management-system-nu5f.onrender.com',
+      image: 'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=1200&q=80',
+      tag: 'Hospital Management',
+    },
+    {
+      _id: '3',
       title: 'Alluri TribalNova',
       description: 'Community platform for the tribal regions of Alluri Sitarama Raju district, showcasing local culture, tourism, tribal products and welfare information in a modern bilingual (Telugu/English) experience.',
       technologies: ['React.js', 'Node.js', 'Express.js', 'MongoDB', 'REST API'],
@@ -102,7 +112,7 @@ export const personalData = {
       tag: 'Community & Culture',
     },
     {
-      _id: '3',
+      _id: '4',
       title: 'Aarogya Drishti',
       description: 'Comprehensive healthcare management system connecting patients with medical services, electronic health records, predictive health analysis, and doctor scheduling.',
       technologies: ['React.js', 'Node.js', 'Express.js', 'MongoDB', 'Python', 'Pandas'],
@@ -112,7 +122,7 @@ export const personalData = {
       tag: 'Healthcare & ML',
     },
     {
-      _id: '4',
+      _id: '5',
       title: 'EcoWear Marketplace',
       description: 'Sustainable e-commerce platform promoting circular fashion, vendor storefronts, dynamic cart management, and verified carbon footprint transparency.',
       technologies: ['React.js', 'Node.js', 'Express.js', 'MongoDB', 'Tailwind', 'Stripe'],
@@ -122,7 +132,7 @@ export const personalData = {
       tag: 'E-Commerce',
     },
     {
-      _id: '5',
+      _id: '6',
       title: 'Civic Pulse',
       description: 'Citizen empowerment and grievance resolution portal featuring interactive municipal reporting, status trackers, and direct communication channels with authorities.',
       technologies: ['React.js', 'Node.js', 'Express.js', 'MongoDB', 'REST APIs', 'Charts'],
